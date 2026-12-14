@@ -45,7 +45,7 @@ test.describe("Keyboard navigation — page-level", () => {
   for (const p of ALL_PATHS) {
     test(`Tab advances focus on ${p}`, async ({ page }) => {
       await page.goto(p);
-      await page.waitForLoadState("networkidle").catch(() => {});
+      await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
 
       const hasInteractive = await page.evaluate(
         (sel) => document.querySelectorAll(sel).length > 0,
@@ -90,7 +90,7 @@ test.describe("Keyboard navigation — page-level", () => {
 test.describe("Keyboard navigation — targeted patterns", () => {
   test("Skip-to-content link receives focus on first Tab and links to main", async ({ page }) => {
     await page.goto("/components/skip-to-content");
-    await page.waitForLoadState("networkidle").catch(() => {});
+    await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
 
     // Page-level skip link is the first <a> inside .pf-v6-c-skip-to-content.
     // The fixed theme-selector button sits earlier in tab order, so we focus
@@ -115,7 +115,7 @@ test.describe("Keyboard navigation — targeted patterns", () => {
 
   test("Tabs respond to ArrowRight/ArrowLeft to switch tab", async ({ page }) => {
     await page.goto("/components/tabs");
-    await page.waitForLoadState("networkidle").catch(() => {});
+    await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
 
     // Find the first tab (role=tab) and focus it.
     const firstTab = page.locator('[role="tab"]').first();
@@ -134,7 +134,7 @@ test.describe("Keyboard navigation — targeted patterns", () => {
 
   test("Menu items navigable with ArrowDown", async ({ page }) => {
     await page.goto("/components/menu");
-    await page.waitForLoadState("networkidle").catch(() => {});
+    await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
 
     const firstItem = page.locator('#ws-page-content-router [role="menuitem"]').first();
     await firstItem.focus();

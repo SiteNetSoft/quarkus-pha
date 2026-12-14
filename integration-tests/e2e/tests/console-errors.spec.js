@@ -97,7 +97,7 @@ test.describe("Console errors", () => {
 
       await page.goto(path);
       // Give Alpine init and any HTMX boot a moment to settle
-      await page.waitForLoadState("networkidle").catch(() => {});
+      await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
 
       const filtered = filterErrors(path, errors);
       writeReport(path, filtered);

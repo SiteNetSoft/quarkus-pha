@@ -2,15 +2,15 @@
 {! Required: id — derives {id}-field on the input for label `for=` wiring.
               name, label !}
 {! Optional: checked (optional), disabled (optional), description (optional), body (optional), standalone (optional) !}
-{! Model mode: pass radio=<org.sitenetsoft.quarkus.pha.model.Radio>. !}
+{! Model mode: pass radio=<org.sitenetsoft.quarkus.pha.model.Radio> (attrs: raw attribute passthrough on the control element, never user data). !}
 {#if radio??}
 {#if radio.isStandalone}
 <label class="pf-v6-c-radio pf-m-standalone" id="{radio.id}" for="{radio.id}-field">
-  <input class="pf-v6-c-radio__input" type="radio" id="{radio.id}-field" name="{radio.name}"{#if radio.isChecked} checked{/if}{#if radio.isDisabled} disabled{/if} aria-label="{radio.ariaLabelResolved}">
+  <input class="pf-v6-c-radio__input" type="radio" id="{radio.id}-field" name="{radio.name}"{#if radio.isChecked} checked{/if}{#if radio.isDisabled} disabled{/if} aria-label="{radio.ariaLabelResolved}"{#if radio.attrs} {radio.attrs.raw}{/if}>
 </label>
 {#else}
 <div class="pf-v6-c-radio" id="{radio.id}">
-  <input class="pf-v6-c-radio__input" type="radio" id="{radio.id}-field" name="{radio.name}"{#if radio.isChecked} checked{/if}{#if radio.isDisabled} disabled{/if}>
+  <input class="pf-v6-c-radio__input" type="radio" id="{radio.id}-field" name="{radio.name}"{#if radio.isChecked} checked{/if}{#if radio.isDisabled} disabled{/if}{#if radio.attrs} {radio.attrs.raw}{/if}>
   <label class="pf-v6-c-radio__label{#if radio.isDisabled} pf-m-disabled{/if}" for="{radio.id}-field">{radio.label}</label>
   {#if radio.description??}<span class="pf-v6-c-radio__description">{radio.description}</span>{/if}
   {#if radio.bodyText??}<span class="pf-v6-c-radio__body">{radio.bodyText}</span>{/if}

@@ -3,20 +3,20 @@
 {! Optional: label (optional), checked (optional), disabled (optional),
               required (optional), description (optional), body (optional),
               standalone (optional), reversed (optional), ariaLabel (optional for standalone) !}
-{! Model mode: pass check=<org.sitenetsoft.quarkus.pha.model.Check>. !}
+{! Model mode: pass check=<org.sitenetsoft.quarkus.pha.model.Check> (attrs: raw attribute passthrough on the control element, never user data). !}
 {#if check??}
 {#if check.isStandalone}
 <label class="pf-v6-c-check pf-m-standalone" id="{check.id}-wrap" for="{check.id}">
-  <input class="pf-v6-c-check__input" type="checkbox" id="{check.id}" name="{check.id}"{#if check.isChecked} checked{/if}{#if check.isDisabled} disabled{/if}{#if check.ariaLabel??} aria-label="{check.ariaLabel}"{/if}>
+  <input class="pf-v6-c-check__input" type="checkbox" id="{check.id}" name="{check.id}"{#if check.isChecked} checked{/if}{#if check.isDisabled} disabled{/if}{#if check.ariaLabel??} aria-label="{check.ariaLabel}"{/if}{#if check.attrs} {check.attrs.raw}{/if}>
 </label>
 {#else if check.isReversed}
 <div class="pf-v6-c-check" id="{check.id}-wrap">
   <label class="pf-v6-c-check__label{#if check.isDisabled} pf-m-disabled{/if}" for="{check.id}">{check.label}</label>
-  <input class="pf-v6-c-check__input" type="checkbox" id="{check.id}" name="{check.id}"{#if check.isChecked} checked{/if}{#if check.isDisabled} disabled{/if}>
+  <input class="pf-v6-c-check__input" type="checkbox" id="{check.id}" name="{check.id}"{#if check.isChecked} checked{/if}{#if check.isDisabled} disabled{/if}{#if check.attrs} {check.attrs.raw}{/if}>
 </div>
 {#else}
 <label class="pf-v6-c-check" for="{check.id}" id="{check.id}-wrap">
-  <input class="pf-v6-c-check__input" type="checkbox" id="{check.id}" name="{check.id}"{#if check.isChecked} checked{/if}{#if check.isDisabled} disabled{/if}{#if check.isRequired} required{/if}{#if check.description??} aria-describedby="{check.id}-description"{/if}>
+  <input class="pf-v6-c-check__input" type="checkbox" id="{check.id}" name="{check.id}"{#if check.isChecked} checked{/if}{#if check.isDisabled} disabled{/if}{#if check.isRequired} required{/if}{#if check.description??} aria-describedby="{check.id}-description"{/if}{#if check.attrs} {check.attrs.raw}{/if}>
   <span class="pf-v6-c-check__label{#if check.isDisabled} pf-m-disabled{/if}">{check.label}{#if check.isRequired} <span class="pf-v6-c-check__label-required" aria-hidden="true">&#42;</span>{/if}</span>
   {#if check.description??}<span class="pf-v6-c-check__description" id="{check.id}-description">{check.description}</span>{/if}
   {#if check.bodyText??}<span class="pf-v6-c-check__body">{check.bodyText}</span>{/if}

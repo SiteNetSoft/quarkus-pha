@@ -33,6 +33,7 @@ public final class Check {
     private final boolean required;
     private final boolean reversed;
     private final boolean standalone;
+    private final String attrs;
 
     private Check(Builder b) {
         this.id = b.id;
@@ -45,6 +46,7 @@ public final class Check {
         this.required = b.required;
         this.reversed = b.reversed;
         this.standalone = b.standalone;
+        this.attrs = b.attrs;
     }
 
     public static Builder of(String id) {
@@ -101,6 +103,15 @@ public final class Check {
         return standalone;
     }
 
+    /**
+     * Raw attribute passthrough on the control element itself ({@code data-*}, {@code autocomplete},
+     * {@code hx-*}, {@code x-*}). Template-author controlled: never
+     * build it from user data, never {@code style=} or {@code on*=} handlers.
+     */
+    public String attrs() {
+        return attrs;
+    }
+
     @JsonPOJOBuilder(withPrefix = "")
     public static final class Builder {
         private String id;
@@ -114,7 +125,15 @@ public final class Check {
         private boolean reversed;
         private boolean standalone;
 
+        private String attrs;
+
         private Builder() {
+        }
+
+        /** Raw attribute passthrough on the control element; see {@link Check#attrs()}. */
+        public Builder attrs(String attrs) {
+            this.attrs = attrs;
+            return this;
         }
 
         public Builder label(String label) {

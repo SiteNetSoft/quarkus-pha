@@ -33,6 +33,7 @@ public final class TextInput {
     private final boolean readonly;
     private final boolean required;
     private final boolean expanded;
+    private final String attrs;
 
     private TextInput(Builder b) {
         this.id = b.id;
@@ -46,6 +47,7 @@ public final class TextInput {
         this.readonly = b.readonly;
         this.required = b.required;
         this.expanded = b.expanded;
+        this.attrs = b.attrs;
     }
 
     public static Builder of(String id) {
@@ -120,6 +122,15 @@ public final class TextInput {
         return expanded;
     }
 
+    /**
+     * Raw attribute passthrough on the control element itself ({@code data-*}, {@code autocomplete},
+     * {@code hx-*}, {@code x-*}). Template-author controlled: never
+     * build it from user data, never {@code style=} or {@code on*=} handlers.
+     */
+    public String attrs() {
+        return attrs;
+    }
+
     @JsonPOJOBuilder(withPrefix = "")
     public static final class Builder {
         private String id;
@@ -134,7 +145,15 @@ public final class TextInput {
         private boolean required;
         private boolean expanded;
 
+        private String attrs;
+
         private Builder() {
+        }
+
+        /** Raw attribute passthrough on the control element; see {@link TextInput#attrs()}. */
+        public Builder attrs(String attrs) {
+            this.attrs = attrs;
+            return this;
         }
 
         /** text (default) | password | email | number | tel | url | search | date | ... */

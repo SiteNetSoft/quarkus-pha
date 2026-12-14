@@ -42,7 +42,8 @@ test.describe("HTMX swap target contract", () => {
   for (const p of ALL_PATHS) {
     test(`hx-target selectors resolve on ${p}`, async ({ page }) => {
       await page.goto(p);
-      await page.waitForLoadState("networkidle").catch(() => {});
+      // a page that streams map tiles never goes idle: cap the wait so the contract check still runs
+      await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
 
       const findings = await page.evaluate(() => {
         const HTMX_VERB_ATTRS = ["hx-get", "hx-post", "hx-put", "hx-delete", "hx-patch"];

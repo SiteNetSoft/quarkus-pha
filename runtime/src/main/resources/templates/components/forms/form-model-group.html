@@ -1,5 +1,5 @@
 {! Form group — model-mode partial for components/forms/form. Pass group=<Form.Group>. !}
-<div class="pf-v6-c-form__group">
+<div class="pf-v6-c-form__group{#if group.css} {group.css}{/if}"{#if group.attrs} {group.attrs.raw}{/if}>
   <div class="pf-v6-c-form__group-label{#if group.labelInfo??} pf-m-info{/if}{#if group.isNoPaddingTop} pf-m-no-padding-top{/if}">
     {#if group.labelInfo??}
     <div class="pf-v6-c-form__group-label-main">

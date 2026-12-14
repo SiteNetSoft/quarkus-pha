@@ -14,7 +14,7 @@ import java.util.Objects;
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
 public final class DescriptionListGroup {
 
-    public enum Kind { TEXT, LINK, LINK_BUTTON }
+    public enum Kind { TEXT, LINK, LINK_BUTTON, HTML }
 
     private Kind kind;
     private String term;
@@ -22,6 +22,11 @@ public final class DescriptionListGroup {
     private String descText;
     private String href;
     private String buttonIcon;
+    private String descHtml;
+    private String id;
+    private String css;
+    private String termCss;
+    private String descCss;
 
     private DescriptionListGroup() {
     }
@@ -34,6 +39,11 @@ public final class DescriptionListGroup {
         g.descText = descText;
         g.href = href;
         g.buttonIcon = buttonIcon;
+        g.descHtml = descHtml;
+        g.id = id;
+        g.css = css;
+        g.termCss = termCss;
+        g.descCss = descCss;
         return g;
     }
 
@@ -68,6 +78,46 @@ public final class DescriptionListGroup {
     }
 
     /** Copy with a leading term icon, e.g. {@code "fa:cube"}. */
+    /**
+     * Group whose description is trusted HTML rendered unescaped (a {@code <time datetime>}, a link
+     * with a class, a formatted amount). Template-author controlled: never user data without escaping.
+     */
+    public static DescriptionListGroup html(String term, String descHtml) {
+        DescriptionListGroup g = new DescriptionListGroup();
+        g.kind = Kind.HTML;
+        g.term = Objects.requireNonNull(term, "term");
+        g.descHtml = Objects.requireNonNull(descHtml, "descHtml");
+        return g;
+    }
+
+    /** Copy with a DOM id on the group element. */
+    public DescriptionListGroup id(String id) {
+        DescriptionListGroup g = copy();
+        g.id = Objects.requireNonNull(id, "id");
+        return g;
+    }
+
+    /** Copy with extra classes on the group element (microformat roots such as {@code h-adr}, test hooks). */
+    public DescriptionListGroup css(String css) {
+        DescriptionListGroup g = copy();
+        g.css = Objects.requireNonNull(css, "css");
+        return g;
+    }
+
+    /** Copy with extra classes on the term text element. */
+    public DescriptionListGroup termCss(String termCss) {
+        DescriptionListGroup g = copy();
+        g.termCss = Objects.requireNonNull(termCss, "termCss");
+        return g;
+    }
+
+    /** Copy with extra classes on the description text element (microformat properties such as {@code p-given-name}). */
+    public DescriptionListGroup descriptionCss(String descCss) {
+        DescriptionListGroup g = copy();
+        g.descCss = Objects.requireNonNull(descCss, "descCss");
+        return g;
+    }
+
     public DescriptionListGroup termIcon(String termIcon) {
         DescriptionListGroup g = copy();
         g.termIcon = Objects.requireNonNull(termIcon, "termIcon");
@@ -92,6 +142,30 @@ public final class DescriptionListGroup {
 
     public boolean isLinkButton() {
         return kind == Kind.LINK_BUTTON;
+    }
+
+    public boolean isHtml() {
+        return kind == Kind.HTML;
+    }
+
+    public String descHtml() {
+        return descHtml;
+    }
+
+    public String id() {
+        return id;
+    }
+
+    public String css() {
+        return css;
+    }
+
+    public String termCss() {
+        return termCss;
+    }
+
+    public String descCss() {
+        return descCss;
     }
 
     public String href() {
