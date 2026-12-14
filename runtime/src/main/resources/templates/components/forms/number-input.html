@@ -2,7 +2,7 @@
 {! Required: value !}
 {! Optional: id — DOM id on the root; omit unless something else references the input.
               min (optional), max (optional), unit (optional), disabled (optional) !}
-{! Model mode: pass numberInput=<org.sitenetsoft.quarkus.pha.model.NumberInput> — Alpine expressions generated in Java
+{! Model mode: pass numberInput=<org.sitenetsoft.quarkus.pha.model.NumberInput> (attrs: raw attribute passthrough on the control element, never user data) — Alpine expressions generated in Java
    (canonical minimal forms: no Infinity clamps, :disabled omitted when never disabled). !}
 {#if numberInput??}
 <div class="pf-v6-c-number-input" id="{numberInput.id}" x-data="{numberInput.xData}">
@@ -14,7 +14,7 @@
   </div>
   <div class="pf-v6-c-input-group__item pf-m-fill">
   <span class="pf-v6-c-form-control"{#if numberInput.isStatus} :class="{numberInput.statusClassExpr}"{/if}>
-    <input type="number" x-model.number="val"{#if numberInput.minAttr??} min="{numberInput.minAttr}"{/if}{#if numberInput.maxAttr??} max="{numberInput.maxAttr}"{/if}{#if numberInput.isDisabled} disabled{/if} aria-label="{numberInput.inputAriaLabel}"{#if numberInput.isStatus} :aria-invalid="(val < 0).toString()"{/if}{#if numberInput.inputStyle??} style="{numberInput.inputStyle}"{/if}>
+    <input type="number" x-model.number="val"{#if numberInput.minAttr??} min="{numberInput.minAttr}"{/if}{#if numberInput.maxAttr??} max="{numberInput.maxAttr}"{/if}{#if numberInput.isDisabled} disabled{/if} aria-label="{numberInput.inputAriaLabel}"{#if numberInput.isStatus} :aria-invalid="(val < 0).toString()"{/if}{#if numberInput.inputStyle??} style="{numberInput.inputStyle}"{/if}{#if numberInput.attrs} {numberInput.attrs.raw}{/if}>
   </span>
   </div>
   <div class="pf-v6-c-input-group__item">

@@ -51,7 +51,7 @@ test.describe("Accessibility (axe)", () => {
   for (const p of ALL_PATHS) {
     test(`no critical/serious axe violations on ${p}`, async ({ page }) => {
       await page.goto(p);
-      await page.waitForLoadState("networkidle").catch(() => {});
+      await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
 
       const results = await new AxeBuilder({ page }).analyze();
       const blocking = results.violations.filter((v) => FAIL_IMPACTS.has(v.impact));
@@ -111,7 +111,7 @@ for (const theme of THEME_SWEEPS) {
     for (const p of ALL_PATHS) {
       test(`no critical/serious axe violations on ${p} in ${theme.name}`, async ({ page }) => {
         await page.goto(p);
-        await page.waitForLoadState("networkidle").catch(() => {});
+        await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
         await page.waitForFunction((cls) => document.documentElement.classList.contains(cls), theme.themeClass);
 
         const results = await new AxeBuilder({ page }).analyze();

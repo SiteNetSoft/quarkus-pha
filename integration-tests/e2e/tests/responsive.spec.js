@@ -28,7 +28,7 @@ for (const vp of [PHONE, TABLET]) {
     for (const path of ALL_PATHS) {
       test(`${path} has no page-level horizontal overflow`, async ({ page }) => {
         await page.goto(path);
-        await page.waitForLoadState("networkidle").catch(() => {});
+        await page.waitForLoadState("networkidle", { timeout: 10000 }).catch(() => {});
 
         const doc = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,

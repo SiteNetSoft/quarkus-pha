@@ -3,15 +3,17 @@
    Model-driven: pass list=<org.sitenetsoft.quarkus.pha.model.DescriptionList> (built via
      DescriptionList.builder()) — term/description groups (text, link or inline link-button
      descriptions, optional term icons), layout modifiers in call order, card-display groups.
+     Groups may carry id/css (group element), termCss and descriptionCss (text elements) and an
+     HTML kind whose description renders unescaped (author-controlled, never user data).
    Slot shell: omit list and compose the groups in the main block.
    Shell params (optional): id — DOM id on the root. fillColumns — pf-m-fill-columns. !}
 {#if list??}
 <dl class="pf-v6-c-description-list{list.css}"{#if list.id} id="{list.id}"{/if}{#if list.styleVars} style="{list.styleVars}"{/if}{#if list.ariaLabel} aria-label="{list.ariaLabel}"{/if}>
   {#for group in list.groups}
-  <div class="{#if list.cardGroups}pf-v6-c-card{#else}pf-v6-c-description-list__group{/if}">
-    <dt class="pf-v6-c-description-list__term">{#if group.termIcon}<span class="pf-v6-c-description-list__term-icon">{icons:svg(group.termIcon).raw}</span>{/if}<span class="pf-v6-c-description-list__text">{group.term}</span></dt>
+  <div class="{#if list.cardGroups}pf-v6-c-card{#else}pf-v6-c-description-list__group{/if}{#if group.css} {group.css}{/if}"{#if group.id} id="{group.id}"{/if}>
+    <dt class="pf-v6-c-description-list__term">{#if group.termIcon}<span class="pf-v6-c-description-list__term-icon">{icons:svg(group.termIcon).raw}</span>{/if}<span class="pf-v6-c-description-list__text{#if group.termCss} {group.termCss}{/if}">{group.term}</span></dt>
     <dd class="pf-v6-c-description-list__description">
-      <div class="pf-v6-c-description-list__text">{#if group.link}<a href="{group.href}">{group.descText}</a>{#else if group.linkButton}{#let btn=null btnAttrs=null variant=null icon=null iconPosition=null disabled=null ariaDisabled=null size=null inline=null block=null circle=null count=null countRead=null ariaLabel=null ariaExpanded=null attrs=null type=null clicked=null state=null stateful=null href=null id=null component=null hamburger=null hamburgerVariant=null hamburgerExpandExpr=null settings=null favorite=null favorited=null isLoading=null spinnerLabel=null hasNoPadding=null danger=null}{#include components/actions/button variant="link" inline=true icon=group.buttonIcon content=true}{#content}{group.descText}{/content}{/include}{/let}{#else}{group.descText}{/if}</div>
+      <div class="pf-v6-c-description-list__text{#if group.descCss} {group.descCss}{/if}">{#if group.html}{group.descHtml.raw}{#else if group.link}<a href="{group.href}">{group.descText}</a>{#else if group.linkButton}{#let btn=null btnAttrs=null variant=null icon=null iconPosition=null disabled=null ariaDisabled=null size=null inline=null block=null circle=null count=null countRead=null ariaLabel=null ariaExpanded=null attrs=null type=null clicked=null state=null stateful=null href=null id=null component=null hamburger=null hamburgerVariant=null hamburgerExpandExpr=null settings=null favorite=null favorited=null isLoading=null spinnerLabel=null hasNoPadding=null danger=null}{#include components/actions/button variant="link" inline=true icon=group.buttonIcon content=true}{#content}{group.descText}{/content}{/include}{/let}{#else}{group.descText}{/if}</div>
     </dd>
   </div>
   {/for}

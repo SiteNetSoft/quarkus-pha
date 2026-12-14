@@ -31,6 +31,7 @@ public final class Radio {
     private final boolean checked;
     private final boolean disabled;
     private final boolean standalone;
+    private final String attrs;
 
     private Radio(Builder b) {
         this.id = b.id;
@@ -42,6 +43,7 @@ public final class Radio {
         this.checked = b.checked;
         this.disabled = b.disabled;
         this.standalone = b.standalone;
+        this.attrs = b.attrs;
     }
 
     public static Builder of(String id, String name) {
@@ -95,6 +97,15 @@ public final class Radio {
         return standalone;
     }
 
+    /**
+     * Raw attribute passthrough on the control element itself ({@code data-*}, {@code autocomplete},
+     * {@code hx-*}, {@code x-*}). Template-author controlled: never
+     * build it from user data, never {@code style=} or {@code on*=} handlers.
+     */
+    public String attrs() {
+        return attrs;
+    }
+
     @JsonPOJOBuilder(withPrefix = "")
     public static final class Builder {
         private String id;
@@ -107,7 +118,15 @@ public final class Radio {
         private boolean disabled;
         private boolean standalone;
 
+        private String attrs;
+
         private Builder() {
+        }
+
+        /** Raw attribute passthrough on the control element; see {@link Radio#attrs()}. */
+        public Builder attrs(String attrs) {
+            this.attrs = attrs;
+            return this;
         }
 
         public Builder label(String label) {

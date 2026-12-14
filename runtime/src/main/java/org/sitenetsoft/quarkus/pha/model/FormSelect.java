@@ -30,6 +30,7 @@ public final class FormSelect {
     private final String validated;
     private final boolean disabled;
     private final boolean required;
+    private final String attrs;
 
     private FormSelect(Builder b) {
         this.id = b.id;
@@ -38,6 +39,7 @@ public final class FormSelect {
         this.validated = b.validated;
         this.disabled = b.disabled;
         this.required = b.required;
+        this.attrs = b.attrs;
     }
 
     public static Builder of(String id) {
@@ -82,6 +84,15 @@ public final class FormSelect {
         return required;
     }
 
+    /**
+     * Raw attribute passthrough on the control element itself ({@code data-*}, {@code autocomplete},
+     * {@code hx-*}, {@code x-*}). Template-author controlled: never
+     * build it from user data, never {@code style=} or {@code on*=} handlers.
+     */
+    public String attrs() {
+        return attrs;
+    }
+
     @JsonPOJOBuilder(withPrefix = "")
     public static final class Builder {
         private String id;
@@ -91,7 +102,15 @@ public final class FormSelect {
         private boolean disabled;
         private boolean required;
 
+        private String attrs;
+
         private Builder() {
+        }
+
+        /** Raw attribute passthrough on the control element; see {@link FormSelect#attrs()}. */
+        public Builder attrs(String attrs) {
+            this.attrs = attrs;
+            return this;
         }
 
         /** Raw HTML: one or more option/optgroup elements. */

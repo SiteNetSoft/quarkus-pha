@@ -49,6 +49,8 @@ public final class Form {
         private final String helperText;
         private final String helperVariant;
         private final boolean helperOnTop;
+        private final String css;
+        private final String attrs;
 
         private Group(Builder b) {
             this.label = b.label;
@@ -61,6 +63,8 @@ public final class Form {
             this.helperText = b.helperText;
             this.helperVariant = b.helperVariant;
             this.helperOnTop = b.helperOnTop;
+            this.css = b.css;
+            this.attrs = b.attrs;
         }
 
         public static Builder of(String label, String forId) {
@@ -123,6 +127,16 @@ public final class Form {
             return helperOnTop;
         }
 
+        /** Extra classes on the {@code pf-v6-c-form__group} element (microformat or test hooks). */
+        public String css() {
+            return css;
+        }
+
+        /** Raw attribute passthrough on the group element; template-author controlled, never user data. */
+        public String attrs() {
+            return attrs;
+        }
+
         @JsonPOJOBuilder(withPrefix = "")
         public static final class Builder {
             private String label;
@@ -135,8 +149,22 @@ public final class Form {
             private String helperText;
             private String helperVariant;
             private boolean helperOnTop;
+            private String css;
+            private String attrs;
 
             private Builder() {
+            }
+
+            /** Extra classes on the group element. */
+            public Builder css(String css) {
+                this.css = css;
+                return this;
+            }
+
+            /** Raw attribute passthrough on the group element; see {@link Group#attrs()}. */
+            public Builder attrs(String attrs) {
+                this.attrs = attrs;
+                return this;
             }
 
             public Builder required() {

@@ -29,6 +29,8 @@ public final class TableRow {
     private boolean detailNoBackground;
     private boolean detailParagraph;
     private boolean favorited;
+    private String css;
+    private String id;
     // resolved by Table.build()
     private int number;
     private String rowXData;
@@ -54,6 +56,8 @@ public final class TableRow {
         r.detailNoBackground = detailNoBackground;
         r.detailParagraph = detailParagraph;
         r.favorited = favorited;
+        r.css = css;
+        r.id = id;
         r.number = number;
         r.rowXData = rowXData;
         r.favExpr = favExpr;
@@ -95,6 +99,20 @@ public final class TableRow {
     }
 
     /** Copy whose favorite star starts on (favoritable tables). */
+    /** Copy with extra classes on the {@code <tr>} (microformat roots such as {@code h-card}, test hooks). */
+    public TableRow withClass(String css) {
+        TableRow r = copy();
+        r.css = Objects.requireNonNull(css, "css");
+        return r;
+    }
+
+    /** Copy with a DOM id on the {@code <tr>}. */
+    public TableRow id(String id) {
+        TableRow r = copy();
+        r.id = Objects.requireNonNull(id, "id");
+        return r;
+    }
+
     public TableRow favorited() {
         TableRow r = copy();
         r.favorited = true;
@@ -199,6 +217,14 @@ public final class TableRow {
 
     public boolean isFavorited() {
         return favorited;
+    }
+
+    public String css() {
+        return css;
+    }
+
+    public String id() {
+        return id;
     }
 
     public String clickKey() {

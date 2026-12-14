@@ -2,7 +2,8 @@
    Included by table-model-content. Params: table, row. !}
 {#if table.clickableRow}
 <tr
-  class="pf-v6-c-table__tr"
+  class="pf-v6-c-table__tr{#if row.css} {row.css}{/if}"
+  {#if row.id}id="{row.id}"{/if}
   :class="selected === '{row.clickKey}' ? 'pf-m-selected' : ''"
   :aria-selected="selected === '{row.clickKey}'"
   tabindex="0"
@@ -13,7 +14,8 @@
 >
 {#else if table.draggableRows}
 <tr
-  class="pf-v6-c-table__tr"
+  class="pf-v6-c-table__tr{#if row.css} {row.css}{/if}"
+  {#if row.id}id="{row.id}"{/if}
   draggable="true"
   @dragstart="dragEl = $event.currentTarget; $event.dataTransfer.effectAllowed = 'move'; $event.dataTransfer.setData('text/plain', ''); $event.currentTarget.classList.add('pf-m-ghost-row')"
   @dragend="$event.currentTarget.classList.remove('pf-m-ghost-row'); dragEl = null"
@@ -21,7 +23,7 @@
   @drop.prevent="dragEl && dragEl !== $event.currentTarget && $event.currentTarget.parentNode.insertBefore(dragEl, $event.clientY > $event.currentTarget.getBoundingClientRect().top + $event.currentTarget.getBoundingClientRect().height / 2 ? $event.currentTarget.nextSibling : $event.currentTarget)"
 >
 {#else}
-<tr class="pf-v6-c-table__tr{#if row.striped} pf-m-striped{/if}"{#if row.rowXData} x-data="{row.rowXData}"{/if}{#if table.favoritesSortable} data-key="{row.clickKey}"{/if}>
+<tr class="pf-v6-c-table__tr{#if row.striped} pf-m-striped{/if}{#if row.css} {row.css}{/if}"{#if row.id} id="{row.id}"{/if}{#if row.rowXData} x-data="{row.rowXData}"{/if}{#if table.favoritesSortable} data-key="{row.clickKey}"{/if}>
 {/if}
   {#if table.draggableRows}
   <td class="pf-v6-c-table__td pf-v6-c-table__draggable">
@@ -172,14 +174,14 @@
     </div>
   </td>
   {#else if cell.rowHeader}
-  <th scope="row"{#if cell.css} class="pf-v6-c-table__th {cell.css}"{/if}{#if cell.style} style="{cell.style}"{/if}{#if cell.dataLabel} data-label="{cell.dataLabel}"{/if}>{#if cell.link}<a href="{cell.href}">{cell.text}</a>{#else if cell.tableText}<div class="pf-v6-c-table__text">{cell.text}</div>{#else}{cell.text}{/if}</th>
+  <th scope="row"{#if cell.css} class="pf-v6-c-table__th {cell.css}"{/if}{#if cell.style} style="{cell.style}"{/if}{#if cell.dataLabel} data-label="{cell.dataLabel}"{/if}>{#if cell.html}{cell.html.raw}{#else if cell.link}<a href="{cell.href}">{cell.text}</a>{#else if cell.tableText}<div class="pf-v6-c-table__text">{cell.text}</div>{#else}{cell.text}{/if}</th>
   {#else if cell.editVar}
   <td{#if cell.css} class="pf-v6-c-table__td {cell.css}"{/if}{#if cell.dataLabel} data-label="{cell.dataLabel}"{/if}>
     <span x-show="!editing" x-text="{cell.editVar}"></span>
     <span class="pf-v6-c-form-control" x-show="editing" x-cloak><input type="text" aria-label="{cell.editLabel}" x-model="{cell.editDraft}" /></span>
   </td>
   {#else}
-  <td{#if cell.css} class="pf-v6-c-table__td {cell.css}"{/if}{#if cell.style} style="{cell.style}"{/if}{#if cell.dataLabel} data-label="{cell.dataLabel}"{/if}{#if cell.domId} id="{cell.domId}"{/if}{#if cell.spanning} colspan="{cell.colspan}"{/if}>{#if cell.link}<a href="{cell.href}">{cell.text}</a>{#else if cell.tableText}<span class="pf-v6-c-table__text">{cell.text}</span>{#else}{cell.text}{/if}</td>
+  <td{#if cell.css} class="pf-v6-c-table__td {cell.css}"{/if}{#if cell.style} style="{cell.style}"{/if}{#if cell.dataLabel} data-label="{cell.dataLabel}"{/if}{#if cell.domId} id="{cell.domId}"{/if}{#if cell.spanning} colspan="{cell.colspan}"{/if}>{#if cell.html}{cell.html.raw}{#else if cell.link}<a href="{cell.href}">{cell.text}</a>{#else if cell.tableText}<span class="pf-v6-c-table__text">{cell.text}</span>{#else}{cell.text}{/if}</td>
   {/if}
   {/for}
   {#if table.inlineEdit}

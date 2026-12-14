@@ -21,12 +21,13 @@ import java.util.Objects;
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
 public final class TableCell {
 
-    public enum Kind { TEXT, LINK, KEBAB, ACTIONS, COMPOUND, EMPTY_STATE, OVERFLOW_MENU, TEXT_STACK }
+    public enum Kind { TEXT, LINK, KEBAB, ACTIONS, COMPOUND, EMPTY_STATE, OVERFLOW_MENU, TEXT_STACK, HTML }
 
     private Kind kind;
     private String text;
     private String href;
     private String menuAriaLabel;
+    private String html;
     private List<TableAction> actions = List.of();
     private List<String> modifiers = List.of();
     private int colspan = 1;
@@ -62,6 +63,7 @@ public final class TableCell {
         c.text = text;
         c.href = href;
         c.menuAriaLabel = menuAriaLabel;
+        c.html = html;
         c.actions = actions;
         c.modifiers = modifiers;
         c.colspan = colspan;
@@ -95,6 +97,19 @@ public final class TableCell {
     }
 
     /** Cell containing a single anchor. */
+    /**
+     * Cell whose content is trusted HTML rendered unescaped (a {@code <time datetime>}, a link with a
+     * class, a badge). {@code text} is the plain-text equivalent used for accessible names and sorting.
+     * Template-author controlled: never user data without escaping.
+     */
+    public static TableCell html(String html, String text) {
+        TableCell c = new TableCell();
+        c.kind = Kind.HTML;
+        c.html = Objects.requireNonNull(html, "html");
+        c.text = Objects.requireNonNull(text, "text");
+        return c;
+    }
+
     public static TableCell link(String text, String href) {
         TableCell c = new TableCell();
         c.kind = Kind.LINK;
@@ -306,6 +321,14 @@ public final class TableCell {
 
     public boolean isLink() {
         return kind == Kind.LINK;
+    }
+
+    public boolean isHtml() {
+        return kind == Kind.HTML;
+    }
+
+    public String html() {
+        return html;
     }
 
     public boolean isKebab() {
