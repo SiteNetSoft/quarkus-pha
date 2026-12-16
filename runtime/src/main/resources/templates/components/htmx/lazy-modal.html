@@ -1,5 +1,6 @@
 {! Lazy Modal — HTMX modal with lazy-loaded content !} {! Parameters: id, titleText, loadUrl, size (optional: sm|md|lg)
 !}
+{! Events: open-modal / close-modal on window with detail = id. !}
 {! The backdrop teleports to document.body: the PF page main-container creates a stacking context
    (z-index + glass backdrop-filter) that would trap the fixed backdrop under the masthead.
    HTMX's initial scan runs before Alpine inserts the teleported clone, so x-init processes
@@ -14,6 +15,7 @@
   style="display: none;"
   x-effect="if (open) PHA.trapFocus($el); else PHA.releaseFocus($el);"
   @open-modal.window="if ($event.detail === '{id}') open = true"
+  @close-modal.window="if ($event.detail === '{id}') open = false"
   @keydown.escape.window="if (open) open = false"
 >
   <div class="pf-v6-l-bullseye">

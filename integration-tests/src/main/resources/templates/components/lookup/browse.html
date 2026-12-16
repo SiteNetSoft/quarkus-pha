@@ -1,0 +1,22 @@
+{! Browse body of the lookup demo: every item, each row picks its value. Params: lookupId, options. !}
+<table class="pf-v6-c-table pf-m-compact" aria-label="Infrastructure items">
+  <thead class="pf-v6-c-table__thead">
+    <tr class="pf-v6-c-table__tr">
+      <th scope="col" class="pf-v6-c-table__th">Name</th>
+      <th scope="col" class="pf-v6-c-table__th">Description</th>
+      <th scope="col" class="pf-v6-c-table__th"><span class="pf-v6-screen-reader">Action</span></th>
+    </tr>
+  </thead>
+  <tbody class="pf-v6-c-table__tbody">
+    {#for option in options}
+    <tr class="pf-v6-c-table__tr">
+      <td class="pf-v6-c-table__td" data-label="Name">{option.description}</td>
+      <td class="pf-v6-c-table__td" data-label="Description">{option.detail}</td>
+      <td class="pf-v6-c-table__td pf-v6-c-table__action">
+        <button class="pf-v6-c-button pf-m-link pf-m-inline" type="button" data-pha-lookup-pick="{lookupId}" data-key="{option.key}"
+          data-description="{option.description}">Pick<span class="pf-v6-screen-reader"> {option.description}</span></button>
+      </td>
+    </tr>
+    {/for}
+  </tbody>
+</table>

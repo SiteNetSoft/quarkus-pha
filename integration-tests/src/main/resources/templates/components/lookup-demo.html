@@ -1,0 +1,128 @@
+{#include layouts/base noThemeWidget=true} {#title}Lookup{/title} {#head}
+<script src="/web/js/alpine/components/code-example.js?v={pha:assetVersion}"></script>
+<script src="/web/js/alpine/components/lookup.js?v={pha:assetVersion}"></script>
+<link rel="stylesheet" href="/web/css/components/htmx.css" />
+{/head} {#body} {#include partials/showcase-page docsTabs="lookup" title="Lookup" toc=tocLookup} {#lede}
+<p>
+  A reference picker: the field stores a key and shows its description. Typing asks the server for suggestions; Browse
+  opens a full search in a modal, or follows a link when JavaScript is off.
+</p>
+{/lede} {#showcaseBody}
+<div class="pf-v6-l-flex pf-m-space-items-sm pf-m-align-items-center">
+  <div>
+    <h2 id="examples" tabindex="-1" class="pf-v6-c-content--h2 pf-m-editorial ws-heading ws-title ws-h2">Examples</h2>
+  </div>
+</div>
+
+{#include partials/example-card title="Suggestions and browse" slug="basic" component="lookup"} {#description}
+<p class="pf-v6-c-content--p pf-m-editorial ws-p">
+  Type part of a name: suggestions come from <code class="ws-code">/api/htmx/lookup/suggest</code>. Arrow keys move
+  through them, Enter picks one. Browse opens every item in a modal; each row picks its value.
+</p>
+{/description} {#content}{#include components/lookup/basic /}{/content} {/include}
+
+{#include partials/example-card title="With a current value" slug="prefilled" component="lookup"} {#description}
+<p class="pf-v6-c-content--p pf-m-editorial ws-p">
+  The field shows the description of the stored key. Typing clears the key until a new value is picked, so a changed
+  text is never submitted with a stale key.
+</p>
+{/description} {#content}{#include components/lookup/prefilled /}{/content} {/include}
+
+<div class="pf-v6-l-stack__item" style="margin-top: 2rem">
+  <div class="pf-v6-l-flex pf-m-space-items-sm pf-m-align-items-center">
+    <div>
+      <h2 id="documentation" tabindex="-1" class="pf-v6-c-content--h2 pf-m-editorial ws-heading ws-title ws-h2">
+        Documentation
+      </h2>
+    </div>
+  </div>
+</div>
+
+<div class="pf-v6-l-stack__item">
+  <h3 id="props-lookup" tabindex="-1" class="pf-v6-c-content--h3 pf-m-editorial ws-heading">Lookup model</h3>
+  <p class="pf-v6-c-content--p pf-m-editorial">
+    Built with <code class="ws-code">Lookup.of(id, name)</code> and rendered with
+    <code class="ws-code">{|{#include components/forms/lookup lookup=... /}|}</code>.
+  </p>
+  <table class="pf-v6-u-mt-md pf-v6-u-mb-lg pf-v6-c-table pf-m-grid-lg pf-m-compact" role="grid" aria-label="Lookup model">
+    <thead class="pf-v6-c-table__thead">
+      <tr class="pf-v6-c-table__tr">
+        <th scope="col" class="pf-v6-c-table__th pf-m-width-20">Name</th>
+        <th scope="col" class="pf-v6-c-table__th pf-m-width-20">Type</th>
+        <th scope="col" class="pf-v6-c-table__th">Default</th>
+        <th scope="col" class="pf-v6-c-table__th">Description</th>
+      </tr>
+    </thead>
+    <tbody role="rowgroup" class="pf-v6-c-table__tbody">
+      <tr class="pf-v6-c-table__tr">
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text"><code class="ws-code">of(id, name)</code></span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">String, String</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">— (required)</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">DOM id (derives <code class="ws-code">{|{id}|}-field</code>, <code class="ws-code">{|{id}|}-listbox</code>, <code class="ws-code">{|{id}|}-value</code>, <code class="ws-code">{|{id}|}-browse</code>) and the name of the hidden input that submits the key.</span></td>
+      </tr>
+      <tr class="pf-v6-c-table__tr">
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text"><code class="ws-code">label</code></span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">String</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">—</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">Accessible name of the text input and of the Browse button; the visible label comes from the form group.</span></td>
+      </tr>
+      <tr class="pf-v6-c-table__tr">
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text"><code class="ws-code">value / description</code></span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">String</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">—</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">The current key and the text shown for it.</span></td>
+      </tr>
+      <tr class="pf-v6-c-table__tr">
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text"><code class="ws-code">suggestUrl</code></span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">String (URL)</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">—</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">GET endpoint called with <code class="ws-code">q</code>; returns <code class="ws-code">components/forms/lookup-options</code> markup.</span></td>
+      </tr>
+      <tr class="pf-v6-c-table__tr">
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text"><code class="ws-code">browseUrl</code></span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">String (URL)</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">—</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">Full search: the modal body with JavaScript, a plain link without. Elements with <code class="ws-code">data-pha-lookup-pick</code> pick a value.</span></td>
+      </tr>
+      <tr class="pf-v6-c-table__tr">
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text"><code class="ws-code">browseLabel</code></span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">String</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">Browse</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">Text of the Browse button and the modal title.</span></td>
+      </tr>
+      <tr class="pf-v6-c-table__tr">
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text"><code class="ws-code">minLength / delayMs</code></span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">int</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">1 / 300</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">Characters before the first request; debounce of the requests.</span></td>
+      </tr>
+      <tr class="pf-v6-c-table__tr">
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text"><code class="ws-code">required / disabled / validated</code></span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">boolean / String</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">—</span></td>
+        <td class="pf-v6-c-table__td"><span class="pf-v6-c-table__text">Form state; <code class="ws-code">validated("error")</code> sets <code class="ws-code">aria-invalid</code>.</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="pf-v6-l-stack__item">
+  <h3 id="usage" tabindex="-1" class="pf-v6-c-content--h3 pf-m-editorial ws-heading">Usage</h3>
+  <p class="pf-v6-c-content--p pf-m-editorial">
+    <strong>The server owns the data.</strong> The suggestion endpoint renders
+    <code class="ws-code">components/forms/lookup-options</code> with a list of
+    <code class="ws-code">LookupOption.of(key, description)</code>. Picking fires
+    <code class="ws-code">pha-lookup-picked</code> with <code class="ws-code">{|{id, key, description}|}</code> on the
+    component. Keyboard: Down and Up move the active option, Enter picks, Escape closes the menu, Tab leaves.
+  </p>
+</div>
+
+<div class="pf-v6-l-stack__item">
+  <br /><a
+    href="https://github.com/SiteNetSoft/quarkus-pha/blob/develop/runtime/src/main/resources/templates/components/forms/lookup.html"
+    target="_blank"
+    rel="noopener noreferrer"
+    >Edit lookup.html on GitHub</a
+  >
+</div>
+{/showcaseBody} {/include} {/body} {/include}

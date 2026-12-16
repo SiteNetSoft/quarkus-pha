@@ -219,6 +219,7 @@ public class MiscExamplesRoutes {
         m.put("form-validation",       Set.of("basic"));
         m.put("lazy-modal",            Set.of("basic"));
         m.put("live-search",           Set.of("basic"));
+        m.put("lookup",                Set.of("basic", "prefilled"));
         m.put("skeleton-loading",      Set.of("basic"));
         m.put("sortable-table",        Set.of("basic"));
         m.put("toast-confirm",         Set.of("basic"));
@@ -240,7 +241,7 @@ public class MiscExamplesRoutes {
         "notification-badge|page|context-selector|dual-list-selector|calendar-month|dropdown|select|" +
         "application-launcher|infinite-scroll|options-menu|custom-menus|password-generator|password-strength|" +
         "date-and-time-picker|time-picker|navigation|tile|hero|input-group|compass|video-player|" +
-        "click-to-edit|click-to-load|form-validation|lazy-modal|live-search|skeleton-loading|" +
+        "click-to-edit|click-to-load|form-validation|lazy-modal|live-search|lookup|skeleton-loading|" +
         "sortable-table|toast-confirm|chip|map|rich-text-editor|rectangle-selection";
 
     @Inject

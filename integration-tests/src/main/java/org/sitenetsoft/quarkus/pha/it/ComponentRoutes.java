@@ -469,6 +469,10 @@ public class ComponentRoutes {
     @Inject
     Template clickToLoadPage;
 
+    @Location("components/lookup-demo")
+    @Inject
+    Template lookupPage;
+
     @Location("components/lazy-modal-demo")
     @Inject
     Template lazyModalPage;
@@ -1281,6 +1285,13 @@ public class ComponentRoutes {
     @Produces(MediaType.TEXT_HTML)
     public TemplateInstance clickToLoad() {
         return clickToLoadPage.instance();
+    }
+
+    @GET
+    @Path("/lookup")
+    @Produces(MediaType.TEXT_HTML)
+    public TemplateInstance lookup() {
+        return lookupPage.instance();
     }
 
     @GET
