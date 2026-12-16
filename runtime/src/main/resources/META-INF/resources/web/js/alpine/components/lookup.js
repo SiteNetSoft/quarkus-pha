@@ -40,8 +40,8 @@ phaAlpine("phaLookup", (config = {}) => ({
   },
 
   onConfigRequest(event) {
-    // the endpoint gets only the typed text, as q, whatever form the field sits in
-    event.detail.parameters = { q: this.input().value };
+    // the endpoint gets only the typed text, as queryParam (default q), whatever form the field sits in
+    event.detail.parameters = { [config.queryParam || "q"]: this.input().value };
   },
 
   onInput() {

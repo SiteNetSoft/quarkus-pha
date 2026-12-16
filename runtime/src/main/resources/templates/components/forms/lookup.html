@@ -2,7 +2,7 @@
 {! Model mode only: pass lookup=<org.sitenetsoft.quarkus.pha.model.Lookup>. !}
 {! Requires: /web/js/alpine/components/lookup.js loaded before Alpine. !}
 {! The visible input (name {id}-q) shows the description; the hidden input {name} submits the key.
-   Suggestions: hx-get {suggestUrl}?q=… returns components/forms/lookup-options markup into {id}-listbox.
+   Suggestions: hx-get {suggestUrl} with the typed text as {queryParam} (default q) returns components/forms/lookup-options markup into {id}-listbox.
    Browse: without JavaScript a plain link to {browseUrl}; with it, a lazy modal that loads {browseUrl};
    any element inside the page carrying data-pha-lookup-pick="{id}" data-key data-description picks that
    value and closes the modal. Picking fires pha-lookup-picked {id, key, description} on the root.
@@ -10,7 +10,7 @@
 <div
   class="pha-c-lookup"
   id="{lookup.id}"
-  x-data="phaLookup({ id: '{lookup.id}', minLength: {lookup.minLength} })"
+  x-data="phaLookup({ id: '{lookup.id}', minLength: {lookup.minLength}, queryParam: '{lookup.queryParam}' })"
   @pha-lookup-pick.window="pickFrom($event)"
 >
   <div class="pf-v6-c-input-group">

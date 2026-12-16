@@ -38,6 +38,7 @@ public final class Lookup {
     private final String browseUrl;
     private final String browseLabel;
     private final String placeholder;
+    private final String queryParam;
     private final int minLength;
     private final int delayMs;
     private final boolean required;
@@ -55,6 +56,7 @@ public final class Lookup {
         this.browseUrl = b.browseUrl;
         this.browseLabel = b.browseLabel;
         this.placeholder = b.placeholder;
+        this.queryParam = b.queryParam;
         this.minLength = b.minLength;
         this.delayMs = b.delayMs;
         this.required = b.required;
@@ -115,6 +117,11 @@ public final class Lookup {
 
     public String placeholder() {
         return placeholder;
+    }
+
+    /** The name of the query parameter that carries the typed text to the suggestion endpoint (default {@code q}). */
+    public String queryParam() {
+        return queryParam;
     }
 
     public int minLength() {
@@ -180,6 +187,7 @@ public final class Lookup {
         private String browseUrl;
         private String browseLabel = "Browse";
         private String placeholder;
+        private String queryParam = "q";
         private int minLength = 1;
         private int delayMs = 300;
         private boolean required;
@@ -226,6 +234,12 @@ public final class Lookup {
 
         public Builder placeholder(String placeholder) {
             this.placeholder = placeholder;
+            return this;
+        }
+
+        /** The query parameter that carries the typed text (default {@code q}). */
+        public Builder queryParam(String queryParam) {
+            this.queryParam = queryParam;
             return this;
         }
 
