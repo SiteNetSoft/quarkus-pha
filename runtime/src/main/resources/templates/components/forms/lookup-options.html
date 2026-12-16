@@ -1,0 +1,28 @@
+{! Lookup options — the markup a Lookup suggestion endpoint returns into {id}-listbox. !} {! Params: lookupId (the
+Lookup id), options (a list of org.sitenetsoft.quarkus.pha.model.LookupOption), emptyText (optional, default "No results
+found"). Each option is a PatternFly menu item with role="option" and the key and description the Alpine component picks
+from. !} {#if options.isEmpty}
+<li class="pf-v6-c-menu__list-item" role="none">
+  <div class="pf-v6-c-menu__item pha-c-lookup__empty" role="option" aria-disabled="true" id="{lookupId}-empty">
+    <span class="pf-v6-c-menu__item-main"
+      ><span class="pf-v6-c-menu__item-text">{emptyText ?: 'No results found'}</span></span
+    >
+  </div>
+</li>
+{#else} {#for option in options}
+<li class="pf-v6-c-menu__list-item" role="none">
+  <button
+    class="pf-v6-c-menu__item"
+    type="button"
+    role="option"
+    aria-selected="false"
+    tabindex="-1"
+    id="{lookupId}-option-{option_index}"
+    data-key="{option.key}"
+    data-description="{option.description}"
+  >
+    <span class="pf-v6-c-menu__item-main"><span class="pf-v6-c-menu__item-text">{option.description}</span></span>
+    {#if option.detail??}<span class="pf-v6-c-menu__item-description">{option.detail}</span>{/if}
+  </button>
+</li>
+{/for} {/if}

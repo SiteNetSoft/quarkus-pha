@@ -1,0 +1,96 @@
+{! Lookup — a reference picker: PatternFly typeahead menu toggle + menu of server suggestions + Browse. !}
+{! Model mode only: pass lookup=<org.sitenetsoft.quarkus.pha.model.Lookup>. !}
+{! Requires: /web/js/alpine/components/lookup.js loaded before Alpine. !}
+{! The visible input (name {id}-q) shows the description; the hidden input {name} submits the key.
+   Suggestions: hx-get {suggestUrl} with the typed text as {queryParam} (default q) returns components/forms/lookup-options markup into {id}-listbox.
+   Browse: without JavaScript a plain link to {browseUrl}; with it, a lazy modal that loads {browseUrl};
+   any element inside the page carrying data-pha-lookup-pick="{id}" data-key data-description picks that
+   value and closes the modal. Picking fires pha-lookup-picked {id, key, description} on the root.
+   Keyboard (WAI-ARIA combobox): Down/Up move the active option, Enter picks it, Escape closes the menu. !}
+<div
+  class="pha-c-lookup"
+  id="{lookup.id}"
+  x-data="phaLookup({ id: '{lookup.id}', minLength: {lookup.minLength}, queryParam: '{lookup.queryParam}' })"
+  @pha-lookup-pick.window="pickFrom($event)"
+>
+  <div class="pf-v6-c-input-group">
+    <div class="pf-v6-c-input-group__item pf-m-fill">
+      <div
+        class="pf-v6-c-menu-toggle pf-m-typeahead pf-m-full-width{#if lookup.isDisabled} pf-m-disabled{/if}{#if lookup.validated??} pf-m-{lookup.validated}{/if}"
+        :class="open ? 'pf-m-expanded' : ''"
+      >
+        <div class="pf-v6-c-text-input-group pf-m-plain">
+          <div class="pf-v6-c-text-input-group__main">
+            <span class="pf-v6-c-text-input-group__text">
+              <input
+                class="pf-v6-c-text-input-group__text-input"
+                type="text"
+                id="{lookup.id}-field"
+                name="{lookup.id}-q"
+                value="{lookup.displayText}"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-controls="{lookup.id}-listbox"
+                aria-expanded="false"
+                :aria-expanded="open.toString()"
+                :aria-activedescendant="activeId"
+                autocomplete="off"
+                {#if lookup.label??}aria-label="{lookup.label}"{/if}
+                {#if lookup.placeholder??}placeholder="{lookup.placeholder}"{/if}
+                {#if lookup.isRequired}required{/if}
+                {#if lookup.isDisabled}disabled{/if}
+                {#if lookup.isError}aria-invalid="true"{/if}
+                {#if lookup.isSuggest}hx-get="{lookup.suggestUrl}" hx-trigger="input changed delay:{lookup.delayMs}ms"
+                hx-target="#{lookup.id}-listbox" hx-swap="innerHTML" hx-indicator="#{lookup.id}-indicator"
+                @htmx:config-request="onConfigRequest($event)"{/if}
+                @input="onInput()"
+                @keydown="onKeydown($event)"
+                @blur="onBlur()"
+                {#if lookup.attrs}{lookup.attrs.raw}{/if}
+              />
+            </span>
+          </div>
+          <div class="pf-v6-c-text-input-group__utilities" x-show="hasText" x-cloak>
+            <span class="htmx-indicator" id="{lookup.id}-indicator" aria-hidden="true"><span class="pha-c-htmx-spinner"></span></span>
+            <button class="pf-v6-c-button pf-m-plain" type="button" aria-label="Clear {lookup.label ?: 'input'}" @click="clear()">
+              <span class="pf-v6-c-button__icon">{icons:svg('fa:times').raw}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {#if lookup.isBrowse}
+    <div class="pf-v6-c-input-group__item">
+      <a
+        class="pf-v6-c-button pf-m-control"
+        href="{lookup.browseUrl}"
+        id="{lookup.id}-browse-button"
+        aria-label="{lookup.browseTitle}"
+        @click.prevent="$dispatch('open-modal', '{lookup.browseModalId}')"
+      >
+        <span class="pf-v6-c-button__icon">{icons:svg('fa:magnifying-glass').raw}</span>
+        <span class="pf-v6-c-button__text">{lookup.browseLabel}</span>
+      </a>
+    </div>
+    {/if}
+  </div>
+  <input type="hidden" name="{lookup.name}" id="{lookup.id}-value" value="{lookup.value ?: ''}" />
+  <div class="pf-v6-c-menu pha-c-lookup__menu" x-show="open" x-cloak @click.outside="close()">
+    <div class="pf-v6-c-menu__content">
+      <ul
+        class="pf-v6-c-menu__list"
+        role="listbox"
+        id="{lookup.id}-listbox"
+        aria-label="{lookup.label ?: 'Suggestions'}"
+        @htmx:after-swap="onOptions()"
+        @mousedown.prevent
+        @click="pickClicked($event)"
+      ></ul>
+    </div>
+  </div>
+  {#if lookup.isBrowse}
+  {#let lookupModalId=lookup.browseModalId lookupModalTitle=lookup.browseTitle lookupBrowseUrl=lookup.browseUrl}
+  {#include components/htmx/lazy-modal id=lookupModalId titleText=lookupModalTitle loadUrl=lookupBrowseUrl size="lg" titleLevel="h2" /}
+  {/let}
+  {/if}
+</div>

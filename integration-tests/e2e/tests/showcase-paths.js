@@ -66,6 +66,7 @@ export const COMPONENT_PATHS = [
   "/components/list",
   "/components/live-search",
   "/components/login-page",
+  "/components/lookup",
   "/components/map",
   "/components/masthead",
   "/components/menu",

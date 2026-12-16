@@ -7,6 +7,9 @@ versioning: [SemVer](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- `forms/lookup.html` with the `Lookup` and `LookupOption` models and `lookup.js`: a reference picker
+  (WAI-ARIA combobox over server suggestions, a Browse modal, a plain link without JavaScript),
+  with a showcase page and a Playwright spec. `lazy-modal` closes on a `close-modal` window event.
 - `attrs` raw attribute passthrough on the form control models and templates (text input, text
   area, form select, check, radio, number input) and `css`/`attrs` on `Form.Group`.
 - `DescriptionListGroup`: `id`, `css`, `termCss`, `descriptionCss` hooks and an HTML kind

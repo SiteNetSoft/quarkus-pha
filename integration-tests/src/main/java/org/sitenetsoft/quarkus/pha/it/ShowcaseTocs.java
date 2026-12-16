@@ -1841,6 +1841,15 @@ public class ShowcaseTocs {
                     .sub(JumpLinkItem.of("Lazy modal props", "#props-lazy-modal"))
                     .sub(JumpLinkItem.of("Usage", "#usage")));
 
+    /** ToC for the lookup demo page. */
+    public static JumpLinks tocLookup = ShowcaseToc.of("lookup",
+            JumpLinkItem.of("Examples", "#examples")
+                    .sub(JumpLinkItem.of("Suggestions and browse", "#basic"))
+                    .sub(JumpLinkItem.of("With a current value", "#prefilled")),
+            JumpLinkItem.of("Documentation", "#documentation")
+                    .sub(JumpLinkItem.of("Lookup model", "#props-lookup"))
+                    .sub(JumpLinkItem.of("Usage", "#usage")));
+
     /** ToC for the live-search demo page. */
     public static JumpLinks tocLiveSearch = ShowcaseToc.of("live-search",
             JumpLinkItem.of("Examples", "#examples")

@@ -23,6 +23,7 @@ import io.quarkus.qute.TemplateInstance;
 import io.smallrye.mutiny.Multi;
 
 import org.sitenetsoft.quarkus.pha.model.CalendarMonth;
+import org.sitenetsoft.quarkus.pha.model.LookupOption;
 
 import java.time.Duration;
 import java.time.LocalDate;
@@ -139,6 +140,44 @@ public class HtmxRoutes {
         }
         YearMonth grid = calendarGrid(year, month, endDate);
         return calendarMonthRangeFragment.data("demoCalRange", CalendarMonthDemoData.range(grid, endDate));
+    }
+
+    @Location("components/forms/lookup-options")
+    @Inject
+    Template lookupOptions;
+
+    @Location("components/lookup/browse")
+    @Inject
+    Template lookupBrowse;
+
+    /** Lookup suggestions: the items whose name or description contains q, as lookup-options markup. */
+    @GET
+    @Path("/lookup/suggest")
+    @Produces(MediaType.TEXT_HTML)
+    public TemplateInstance lookupSuggest(@QueryParam("q") String query, @QueryParam("id") String lookupId) {
+        String q = query == null ? "" : query.trim().toLowerCase();
+        List<LookupOption> options = new ArrayList<>();
+        for (int i = 0; i < ITEMS.size(); i++) {
+            String[] item = ITEMS.get(i);
+            if (item[0].toLowerCase().contains(q) || item[1].toLowerCase().contains(q)) {
+                options.add(LookupOption.of("ITEM-" + (i + 1), item[0]).detail(item[1]).build());
+            }
+        }
+        return lookupOptions.data("lookupId", lookupId == null ? "lookup" : lookupId)
+                .data("options", options.size() > 8 ? options.subList(0, 8) : options)
+                .data("emptyText", "No results found");
+    }
+
+    /** The browse modal body of the lookup demo: every item, each row with a pick button. */
+    @GET
+    @Path("/lookup/browse")
+    @Produces(MediaType.TEXT_HTML)
+    public TemplateInstance lookupBrowse(@QueryParam("id") String lookupId) {
+        List<LookupOption> options = new ArrayList<>();
+        for (int i = 0; i < ITEMS.size(); i++) {
+            options.add(LookupOption.of("ITEM-" + (i + 1), ITEMS.get(i)[0]).detail(ITEMS.get(i)[1]).build());
+        }
+        return lookupBrowse.data("lookupId", lookupId == null ? "lookup" : lookupId).data("options", options);
     }
 
     @GET
