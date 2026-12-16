@@ -159,7 +159,9 @@ phaAlpine("phaLookup", (config = {}) => ({
 
 // A pick button anywhere on the page (the browse modal's result rows): data-pha-lookup-pick="{id}".
 document.addEventListener("click", function (event) {
-  const button = /** @type {Element} */ (event.target).closest("[data-pha-lookup-pick]");
+  const button = /** @type {HTMLElement | null} */ (
+    /** @type {Element} */ (event.target).closest("[data-pha-lookup-pick]")
+  );
   if (!button) return;
   event.preventDefault();
   window.dispatchEvent(
