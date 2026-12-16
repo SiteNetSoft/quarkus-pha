@@ -34,6 +34,7 @@ public class HelloResource {
      * thumbnail PNG is added.
      */
     private static final Set<String> NO_THUMBNAIL = Set.of(
+        "lookup",
         "form-validation",
         "toast-confirm",
         "click-to-edit",
