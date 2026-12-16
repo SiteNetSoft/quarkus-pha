@@ -136,7 +136,10 @@ phaAlpine("phaLookup", (config = {}) => ({
     this.input().value = description || key;
     this.hasText = true;
     this.$root.dispatchEvent(
-      new CustomEvent("pha-lookup-picked", { bubbles: true, detail: { id: config.id, key: key, description: description } }),
+      new CustomEvent("pha-lookup-picked", {
+        bubbles: true,
+        detail: { id: config.id, key: key, description: description },
+      }),
     );
   },
 
